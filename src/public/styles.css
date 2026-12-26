@@ -57,31 +57,31 @@ main {
 }
 /* Celular: telas com até 700px */
 @media (max-width: 700px) {
-    body {
-        flex-direction: column;
-    }
+  body {
+    flex-direction: column;
+  }
 
-    header {
-        width: auto;
-        text-align: center;
-    }
+  header {
+    width: auto;
+    text-align: center;
+  }
 
-    nav {
-        flex-direction: row;
-        justify-content: center;
-    }
+  nav {
+    flex-direction: row;
+    justify-content: center;
+  }
 
-    main {
-        padding: 16px;
-    }
+  main {
+    padding: 16px;
+  }
 
-    section {
-        padding: 16px;
-    }
+  section {
+    padding: 16px;
+  }
 
-    th,
-    td {
-        padding: 8px 4px;
-        font-size: 14px;
-    }
+  th,
+  td {
+    padding: 8px 4px;
+    font-size: 14px;
+  }
 }
