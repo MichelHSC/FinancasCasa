@@ -1,0 +1,24 @@
+/* Cores do projeto */
+:root {
+  --fundo: #0b1324;
+  --texto: #f1f4f9;
+  --laranja: #ff8a1f;
+  --azul: #3b82f6;
+}
+
+body {
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: "Poppins", sans-serif;
+}
+
+h1 span,
+h2 {
+  color: var(--laranja);
+}
+
+button {
+  background-color: var(--azul);
+  color: white;
+  font-family: inherit;
+}
