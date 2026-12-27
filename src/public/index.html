@@ -42,6 +42,7 @@
               <th>Conta</th>
               <th>Vencimento</th>
               <th>Valor</th>
+              <th>Ações</th>
             </tr>
           </thead>
           <tbody id="lista-contas"></tbody>
@@ -49,6 +50,7 @@
             <tr>
               <td colspan="2">Total</td>
               <td id="total-tabela"></td>
+              <td></td>
             </tr>
           </tfoot>
         </table>
@@ -78,7 +80,7 @@
           <label for="dia">Dia do vencimento</label>
           <input type="number" id="dia" name="dia" min="1" max="31" required />
 
-          <button type="submit">Adicionar</button>
+          <button type="submit" id="botao-form">Adicionar</button>
         </form>
       </section>
     </main>
