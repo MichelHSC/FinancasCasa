@@ -1,182 +1,192 @@
 /* Cores do projeto */
 :root {
-    --fundo: #0b1324;
-    --cartao: #111b33;
-    --borda: #24304f;
-    --texto: #f1f4f9;
-    --laranja: #ff8a1f;
-    --azul: #3b82f6;
+  --fundo: #0b1324;
+  --cartao: #111b33;
+  --borda: #24304f;
+  --texto: #f1f4f9;
+  --laranja: #ff8a1f;
+  --azul: #3b82f6;
 }
 
 /* Base */
 body {
-    display: flex;
-    margin: 0;
-    min-height: 100vh;
-    background-color: var(--fundo);
-    color: var(--texto);
-    font-family: "Poppins", sans-serif;
+  display: flex;
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: "Poppins", sans-serif;
 }
 
 h1 span,
 h2 {
-    color: var(--laranja);
+  color: var(--laranja);
 }
 
 /* Menu lateral */
 header {
-    width: 220px;
-    padding: 24px;
-    background-color: var(--cartao);
+  width: 220px;
+  padding: 24px;
+  background-color: var(--cartao);
 }
 
 nav {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 nav a {
-    color: var(--texto);
-    text-decoration: none;
+  color: var(--texto);
+  text-decoration: none;
 }
 
 nav a:hover {
-    color: var(--laranja);
+  color: var(--laranja);
 }
 
 /* Conteúdo */
 main {
-    flex: 1;
-    padding: 24px 40px;
+  flex: 1;
+  padding: 24px 40px;
 }
 
 /* Cartões */
 section {
-    background-color: var(--cartao);
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 24px;
-    max-width: 640px;
+  background-color: var(--cartao);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  max-width: 640px;
 }
 
 section h2 {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 /* Tabela */
 table {
-    width: 100%;
-    border-collapse: collapse;
+  width: 100%;
+  border-collapse: collapse;
 }
 
 th,
 td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid var(--borda);
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
 }
 
 tbody tr:hover {
-    background-color: #1a2746;
+  background-color: #1a2746;
 }
 
 tfoot td {
-    font-weight: 700;
-    border-bottom: none;
+  font-weight: 700;
+  border-bottom: none;
 }
 
 /* Formulário */
 form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 input {
-    padding: 10px;
-    border: 1px solid var(--borda);
-    border-radius: 8px;
-    background-color: var(--fundo);
-    color: var(--texto);
-    font-family: inherit;
+  padding: 10px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: inherit;
 }
 
 button {
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    background-color: var(--azul);
-    color: white;
-    font-family: inherit;
-    font-weight: 600;
-    cursor: pointer;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--azul);
+  color: white;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 button:hover {
-    filter: brightness(1.15);
+  filter: brightness(1.15);
 }
 /* Botões de editar e excluir */
 .acao {
-    padding: 4px 8px;
-    margin-right: 4px;
-    background-color: transparent;
+  padding: 4px 8px;
+  margin-right: 4px;
+  background-color: transparent;
 }
 
 /* Conta já paga fica apagada */
 .paga td {
-    opacity: 0.5;
+  opacity: 0.5;
 }
 
 /* Cor de cada aba */
-body { --destaque: #3b82f6; }
-body[data-aba="renda"] { --destaque: #22c55e; }
-body[data-aba="nubank"] { --destaque: #a855f7; }
-body[data-aba="inter"] { --destaque: #ff8a1f; }
-body[data-aba="invest"] { --destaque: #facc15; }
+body {
+  --destaque: #3b82f6;
+}
+body[data-aba="renda"] {
+  --destaque: #22c55e;
+}
+body[data-aba="nubank"] {
+  --destaque: #a855f7;
+}
+body[data-aba="inter"] {
+  --destaque: #ff8a1f;
+}
+body[data-aba="invest"] {
+  --destaque: #facc15;
+}
 
 section h2 {
-    color: var(--destaque);
+  color: var(--destaque);
 }
 
 nav button {
-    background-color: transparent;
-    text-align: left;
+  background-color: transparent;
+  text-align: left;
 }
 
 nav button.ativa {
-    background-color: var(--destaque);
-    color: #0b1324;
+  background-color: var(--destaque);
+  color: #0b1324;
 }
 
 /* Celular: telas com até 700px */
 @media (max-width: 700px) {
-    body {
-        flex-direction: column;
-    }
+  body {
+    flex-direction: column;
+  }
 
-    header {
-        width: auto;
-        text-align: center;
-    }
+  header {
+    width: auto;
+    text-align: center;
+  }
 
-    nav {
-        flex-direction: row;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
+  nav {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 
-    main {
-        padding: 16px;
-    }
+  main {
+    padding: 16px;
+  }
 
-    section {
-        padding: 16px;
-    }
+  section {
+    padding: 16px;
+  }
 
-    th,
-    td {
-        padding: 8px 4px;
-        font-size: 14px;
-    }
+  th,
+  td {
+    padding: 8px 4px;
+    font-size: 14px;
+  }
 }
