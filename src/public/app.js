@@ -8,18 +8,57 @@ const contas = [
 ];
 
 const renda = 5000;
+let contaEmEdicao = null; // null = não estamos editando
 
 const lista = document.querySelector("#lista-contas");
 const formulario = document.querySelector("#form-conta");
+const botaoForm = document.querySelector("#botao-form");
+const campoNome = document.querySelector("#nome");
+const campoDia = document.querySelector("#dia");
+const campoValor = document.querySelector("#valor");
 
 // Transforma 1500 em R$ 1.500,00
 function formatarValor(valor) {
     return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+// Cria um botão pequeno para a tabela
+function criarBotao(texto, aoClicar) {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "acao";
+    botao.textContent = texto;
+    botao.addEventListener("click", aoClicar);
+    return botao;
+}
+
+// Coloca os dados da conta no formulário
+function editarConta(conta) {
+    contaEmEdicao = conta;
+    campoNome.value = conta.nome;
+    campoDia.value = conta.dia;
+    campoValor.value = conta.valor;
+    botaoForm.textContent = "Salvar";
+    campoNome.focus();
+}
+
+function limparFormulario() {
+    contaEmEdicao = null;
+    formulario.reset();
+    botaoForm.textContent = "Adicionar";
+}
+
+function excluirConta(conta) {
+    if (!confirm(`Excluir a conta ${conta.nome}?`)) return;
+
+    contas.splice(contas.indexOf(conta), 1);
+    if (conta === contaEmEdicao) limparFormulario();
+    atualizarTela();
+}
+
 // Desenha a tabela e os totais
 function atualizarTela() {
-    lista.innerHTML = ""; // limpa a tabela antes de desenhar
+    lista.innerHTML = "";
     let despesas = 0;
 
     for (const conta of contas) {
@@ -27,6 +66,10 @@ function atualizarTela() {
         linha.insertCell().textContent = conta.nome;
         linha.insertCell().textContent = `Dia ${conta.dia}`;
         linha.insertCell().textContent = formatarValor(conta.valor);
+        linha.insertCell().append(
+            criarBotao("✏️", () => editarConta(conta)),
+            criarBotao("🗑️", () => excluirConta(conta))
+        );
         despesas += conta.valor;
     }
 
@@ -36,18 +79,23 @@ function atualizarTela() {
     document.querySelector("#saldo").textContent = formatarValor(renda - despesas);
 }
 
-// Quando o formulário for enviado
 formulario.addEventListener("submit", function (evento) {
-    evento.preventDefault(); // não recarrega a página
+    evento.preventDefault();
 
-    contas.push({
-        nome: document.querySelector("#nome").value.trim(),
-        dia: Number(document.querySelector("#dia").value),
-        valor: Number(document.querySelector("#valor").value),
-    });
+    const dados = {
+        nome: campoNome.value.trim(),
+        dia: Number(campoDia.value),
+        valor: Number(campoValor.value),
+    };
 
-    formulario.reset(); // limpa os campos
+    if (contaEmEdicao) {
+        Object.assign(contaEmEdicao, dados); // atualiza a conta
+    } else {
+        contas.push(dados); // cria uma conta nova
+    }
+
+    limparFormulario();
     atualizarTela();
 });
 
-atualizarTela(); // desenha ao abrir a página
+atualizarTela();
