@@ -57,3 +57,93 @@ section {
     border-radius: 16px;
     padding: 24px;
     margin-bottom: 24px;
+    max-width: 640px;
+}
+
+section h2 {
+    margin-top: 0;
+}
+
+/* Tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+
+tbody tr:hover {
+    background-color: #1a2746;
+}
+
+tfoot td {
+    font-weight: 700;
+    border-bottom: none;
+}
+
+/* Formulário */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: inherit;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--azul);
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.15);
+}
+
+/* Celular: telas com até 700px */
+@media (max-width: 700px) {
+    body {
+        flex-direction: column;
+    }
+
+    header {
+        width: auto;
+        text-align: center;
+    }
+
+    nav {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    th,
+    td {
+        padding: 8px 4px;
+        font-size: 14px;
+    }
+}
