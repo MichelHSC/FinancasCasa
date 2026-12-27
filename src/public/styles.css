@@ -1,87 +1,59 @@
 /* Cores do projeto */
 :root {
-  --fundo: #0b1324;
-  --texto: #f1f4f9;
-  --laranja: #ff8a1f;
-  --azul: #3b82f6;
+    --fundo: #0b1324;
+    --cartao: #111b33;
+    --borda: #24304f;
+    --texto: #f1f4f9;
+    --laranja: #ff8a1f;
+    --azul: #3b82f6;
 }
 
+/* Base */
 body {
-  background-color: var(--fundo);
-  color: var(--texto);
-  font-family: "Poppins", sans-serif;
+    display: flex;
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: "Poppins", sans-serif;
 }
 
 h1 span,
 h2 {
-  color: var(--laranja);
+    color: var(--laranja);
 }
 
-button {
-  background-color: var(--azul);
-  color: white;
-  font-family: inherit;
-}
-
-/* Layout: menu na lateral, conteúdo ao lado */
-body {
-  display: flex;
-  margin: 0;
-  min-height: 100vh;
-}
-
+/* Menu lateral */
 header {
-  width: 220px;
-  padding: 24px;
-  background-color: #111b33;
+    width: 220px;
+    padding: 24px;
+    background-color: var(--cartao);
 }
 
 nav {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 nav a {
-  color: var(--texto);
-  text-decoration: none;
+    color: var(--texto);
+    text-decoration: none;
 }
 
 nav a:hover {
-  color: var(--laranja);
+    color: var(--laranja);
 }
 
+/* Conteúdo */
 main {
-  flex: 1;
-  padding: 24px 40px;
+    flex: 1;
+    padding: 24px 40px;
 }
-/* Celular: telas com até 700px */
-@media (max-width: 700px) {
-  body {
-    flex-direction: column;
-  }
 
-  header {
-    width: auto;
-    text-align: center;
-  }
-
-  nav {
-    flex-direction: row;
-    justify-content: center;
-  }
-
-  main {
-    padding: 16px;
-  }
-
-  section {
-    padding: 16px;
-  }
-
-  th,
-  td {
-    padding: 8px 4px;
-    font-size: 14px;
-  }
-}
+/* Cartões */
+section {
+    background-color: var(--cartao);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
