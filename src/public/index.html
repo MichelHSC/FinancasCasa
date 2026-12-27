@@ -28,11 +28,12 @@
     <main>
       <section id="resumo">
         <h2>Janeiro de 2027</h2>
-        <p>Rendas: R$ 5.000,00</p>
-        <p>Despesas: R$ 3.000,00</p>
-        <p><strong>Saldo: R$ 2.000,00</strong></p>
+        <p>Rendas: <span id="total-rendas"></span></p>
+        <p>Despesas: <span id="total-despesas"></span></p>
+        <p>
+          <strong>Saldo: <span id="saldo"></span></strong>
+        </p>
       </section>
-
       <section id="contas">
         <h2>Contas</h2>
         <table>
@@ -47,7 +48,7 @@
           <tfoot>
             <tr>
               <td colspan="2">Total</td>
-              <td>R$ 3.000,00</td>
+              <td id="total-tabela"></td>
             </tr>
           </tfoot>
         </table>
