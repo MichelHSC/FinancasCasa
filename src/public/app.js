@@ -1,129 +1,195 @@
-// Lista de contas (valores de exemplo)
+// Itens de exemplo
 const contas = [
-  { nome: "Aluguel", dia: 5, valor: 1500 },
-  { nome: "Mercado", dia: 10, valor: 900 },
-  { nome: "Energia", dia: 15, valor: 250 },
-  { nome: "Água", dia: 18, valor: 230 },
-  { nome: "Internet", dia: 20, valor: 120 },
+    { tipo: "despesa", nome: "Aluguel", dia: 5, valor: 1500 },
+    { tipo: "despesa", nome: "Mercado", dia: 10, valor: 900 },
+    { tipo: "despesa", nome: "Energia", dia: 15, valor: 250 },
+    { tipo: "renda", nome: "Salário", valor: 5000 },
+    { tipo: "nubank", nome: "Tênis", valor: 100, parcelas: 3 },
+    { tipo: "inter", nome: "Curso", valor: 80, parcelas: 6 },
+    { tipo: "invest", nome: "Reserva", dia: 5, valor: 300 },
 ];
 
-const renda = 5000;
-let contaEmEdicao = null; // null = não estamos editando
+const ABAS = {
+    despesa: { titulo: "Contas", info: "Vencimento" },
+    renda: { titulo: "Rendas", info: "" },
+    nubank: { titulo: "Nubank", info: "Parcelas" },
+    inter: { titulo: "Inter", info: "Parcelas" },
+    invest: { titulo: "Investimentos", info: "Vencimento" },
+};
+
+let abaAtual = "despesa";
+let contaEmEdicao = null;
 
 const lista = document.querySelector("#lista-contas");
 const formulario = document.querySelector("#form-conta");
 const botaoForm = document.querySelector("#botao-form");
+const botoesAba = document.querySelectorAll("nav button");
 const campoNome = document.querySelector("#nome");
 const campoDia = document.querySelector("#dia");
 const campoValor = document.querySelector("#valor");
+const campoParcelas = document.querySelector("#parcelas");
 
-// Transforma 1500 em R$ 1.500,00
+function temDia(tipo) {
+    return tipo === "despesa" || tipo === "invest";
+}
+
+function temParcelas(tipo) {
+    return tipo === "nubank" || tipo === "inter";
+}
+
 function formatarValor(valor) {
-  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
-// Cria um botão pequeno para a tabela
+function somar(itens) {
+    let total = 0;
+    for (const item of itens) total += item.valor;
+    return total;
+}
+
+function mostrarTexto(seletor, texto) {
+    document.querySelector(seletor).textContent = texto;
+}
+
+function textoInfo(conta) {
+    if (temDia(conta.tipo)) return `Dia ${conta.dia}`;
+    if (temParcelas(conta.tipo)) return conta.parcelas ? `${conta.parcelas}x` : "À vista";
+    return "-";
+}
+
 function criarBotao(texto, aoClicar) {
-  const botao = document.createElement("button");
-  botao.type = "button";
-  botao.className = "acao";
-  botao.textContent = texto;
-  botao.addEventListener("click", aoClicar);
-  return botao;
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "acao";
+    botao.textContent = texto;
+    botao.addEventListener("click", aoClicar);
+    return botao;
 }
 
-// Coloca os dados da conta no formulário
+function criarCaixa(conta) {
+    const caixa = document.createElement("input");
+    caixa.type = "checkbox";
+    caixa.checked = conta.pago === true;
+    caixa.addEventListener("change", () => {
+        conta.pago = caixa.checked;
+        atualizarTela();
+    });
+    return caixa;
+}
+
 function editarConta(conta) {
-  contaEmEdicao = conta;
-  campoNome.value = conta.nome;
-  campoDia.value = conta.dia;
-  campoValor.value = conta.valor;
-  botaoForm.textContent = "Salvar";
-  campoNome.focus();
+    contaEmEdicao = conta;
+    campoNome.value = conta.nome;
+    campoValor.value = conta.valor;
+    campoDia.value = conta.dia ?? "";
+    campoParcelas.value = conta.parcelas ?? "";
+    botaoForm.textContent = "Salvar";
+    campoNome.focus();
 }
 
 function limparFormulario() {
-  contaEmEdicao = null;
-  formulario.reset();
-  botaoForm.textContent = "Adicionar";
+    contaEmEdicao = null;
+    formulario.reset();
+    botaoForm.textContent = "Adicionar";
 }
 
 function excluirConta(conta) {
-  if (!confirm(`Excluir a conta ${conta.nome}?`)) return;
+    if (!confirm(`Excluir ${conta.nome}?`)) return;
 
-  contas.splice(contas.indexOf(conta), 1);
-  if (conta === contaEmEdicao) limparFormulario();
-  atualizarTela();
+    contas.splice(contas.indexOf(conta), 1);
+    if (conta === contaEmEdicao) limparFormulario();
+    atualizarTela();
 }
 
-// Desenha a tabela e os totais
-function atualizarTela() {
-  lista.innerHTML = "";
-  let despesas = 0;
-  let pagas = 0;
+// Esconde e desativa um campo que a aba não usa
+function mostrarCampo(campo, mostrar) {
+    campo.hidden = !mostrar;
+    campo.disabled = !mostrar;
+    document.querySelector(`#label-${campo.id}`).hidden = !mostrar;
+}
 
-  for (const conta of contas) {
-    const linha = lista.insertRow();
-    linha.insertCell().append(criarCaixa(conta));
-    document.querySelector("#falta-pagar").textContent = formatarValor(
-      despesas - pagas,
-    );
-    document.querySelector("#sobrando").textContent = formatarValor(
-      renda - pagas,
-    );
+function desenharTabela() {
+    const itens = contas.filter((conta) => conta.tipo === abaAtual);
+    lista.innerHTML = "";
 
-    if (conta.pago) {
-      linha.className = "paga";
-      pagas += conta.valor;
+    for (const conta of itens) {
+        const linha = lista.insertRow();
+        const celulaPago = linha.insertCell();
+
+        if (temDia(conta.tipo)) {
+            celulaPago.append(criarCaixa(conta));
+            if (conta.pago) linha.className = "paga";
+        }
+
+        linha.insertCell().textContent = conta.nome;
+        linha.insertCell().textContent = textoInfo(conta);
+        linha.insertCell().textContent = formatarValor(conta.valor);
+        linha.insertCell().append(
+            criarBotao("✏️", () => editarConta(conta)),
+            criarBotao("🗑️", () => excluirConta(conta))
+        );
     }
-    linha.insertCell().textContent = conta.nome;
-    linha.insertCell().textContent = `Dia ${conta.dia}`;
-    linha.insertCell().textContent = formatarValor(conta.valor);
-    linha.insertCell().append(
-      criarBotao("✏️", () => editarConta(conta)),
-      criarBotao("🗑️", () => excluirConta(conta)),
-    );
-    despesas += conta.valor;
-  }
 
-  document.querySelector("#total-rendas").textContent = formatarValor(renda);
-  document.querySelector("#total-despesas").textContent =
-    formatarValor(despesas);
-  document.querySelector("#total-tabela").textContent = formatarValor(despesas);
-  document.querySelector("#saldo").textContent = formatarValor(
-    renda - despesas,
-  );
+    mostrarTexto("#titulo-lista", ABAS[abaAtual].titulo);
+    mostrarTexto("#titulo-info", ABAS[abaAtual].info);
+    mostrarTexto("#total-tabela", formatarValor(somar(itens)));
+}
+
+function desenharResumo() {
+    const rendas = somar(contas.filter((c) => c.tipo === "renda"));
+    const gastos = contas.filter((c) => temDia(c.tipo));
+    const despesas = somar(gastos);
+    const pagas = somar(gastos.filter((c) => c.pago));
+
+    mostrarTexto("#total-rendas", formatarValor(rendas));
+    mostrarTexto("#total-despesas", formatarValor(despesas));
+    mostrarTexto("#saldo", formatarValor(rendas - despesas));
+    mostrarTexto("#falta-pagar", formatarValor(despesas - pagas));
+    mostrarTexto("#sobrando", formatarValor(rendas - pagas));
+}
+
+function atualizarTela() {
+    desenharTabela();
+    desenharResumo();
+}
+
+function trocarAba(aba) {
+    abaAtual = aba;
+    document.body.dataset.aba = aba;
+
+    for (const botao of botoesAba) {
+        botao.classList.toggle("ativa", botao.dataset.aba === aba);
+    }
+
+    mostrarCampo(campoDia, temDia(aba));
+    mostrarCampo(campoParcelas, temParcelas(aba));
+    limparFormulario();
+    atualizarTela();
+}
+
+for (const botao of botoesAba) {
+    botao.addEventListener("click", () => trocarAba(botao.dataset.aba));
 }
 
 formulario.addEventListener("submit", function (evento) {
-  evento.preventDefault();
+    evento.preventDefault();
 
-  const dados = {
-    nome: campoNome.value.trim(),
-    dia: Number(campoDia.value),
-    valor: Number(campoValor.value),
-  };
+    const dados = {
+        tipo: abaAtual,
+        nome: campoNome.value.trim(),
+        valor: Number(campoValor.value),
+        dia: Number(campoDia.value),
+        parcelas: Number(campoParcelas.value),
+    };
 
-  if (contaEmEdicao) {
-    Object.assign(contaEmEdicao, dados); // atualiza a conta
-  } else {
-    contas.push(dados); // cria uma conta nova
-  }
+    if (contaEmEdicao) {
+        Object.assign(contaEmEdicao, dados);
+    } else {
+        contas.push(dados);
+    }
 
-  limparFormulario();
-  atualizarTela();
+    limparFormulario();
+    atualizarTela();
 });
 
-atualizarTela();
-
-// Caixinha para marcar a conta como paga
-function criarCaixa(conta) {
-  const caixa = document.createElement("input");
-  caixa.type = "checkbox";
-  caixa.checked = conta.pago === true;
-  caixa.addEventListener("change", () => {
-    conta.pago = caixa.checked;
-    atualizarTela();
-  });
-  return caixa;
-}
+trocarAba("despesa");
