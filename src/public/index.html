@@ -30,8 +30,10 @@
         <h2>Janeiro de 2027</h2>
         <p>Rendas: <span id="total-rendas"></span></p>
         <p>Despesas: <span id="total-despesas"></span></p>
+        <p>Previsto: <span id="saldo"></span></p>
+        <p>Falta pagar: <span id="falta-pagar"></span></p>
         <p>
-          <strong>Saldo: <span id="saldo"></span></strong>
+          <strong>Sobrando: <span id="sobrando"></span></strong>
         </p>
       </section>
       <section id="contas">
@@ -39,6 +41,7 @@
         <table>
           <thead>
             <tr>
+              <th>Pago</th>
               <th>Conta</th>
               <th>Vencimento</th>
               <th>Valor</th>
@@ -48,7 +51,7 @@
           <tbody id="lista-contas"></tbody>
           <tfoot>
             <tr>
-              <td colspan="2">Total</td>
+              <td colspan="3">Total</td>
               <td id="total-tabela"></td>
               <td></td>
             </tr>

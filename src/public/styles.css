@@ -123,6 +123,11 @@ button:hover {
     background-color: transparent;
 }
 
+/* Conta já paga fica apagada */
+.paga td {
+    opacity: 0.5;
+}
+
 /* Celular: telas com até 700px */
 @media (max-width: 700px) {
     body {
