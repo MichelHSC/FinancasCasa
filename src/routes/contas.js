@@ -1,20 +1,21 @@
 const express = require("express");
-const repositorio = require("../services/respositorio");
+const repositorio = require("../services/repositorio");
 
 const router = express.Router();
+const FORMATO_MES = /^\d{4}-(0[1-9]|1[0-2])$/; // ex.: 2027-01
 
-// Listar
-router.get("/", async (req, res) => {
-    res.json(await repositorio.ler());
+router.get("/:mes", async (req, res) => {
+    if (!FORMATO_MES.test(req.params.mes)) {
+        return res.status(400).json({ erro: "Mês inválido" });
+    }
+    res.json(await repositorio.ler(req.params.mes));
 });
 
-// Salvar a lista inteira
-router.put("/", async (req, res) => {
-    if (!Array.isArray(req.body)) {
-        return res.status(400).json({ erro: "Envie uma lista de contas" });
+router.put("/:mes", async (req, res) => {
+    if (!FORMATO_MES.test(req.params.mes) || !Array.isArray(req.body)) {
+        return res.status(400).json({ erro: "Dados inválidos" });
     }
-
-    await repositorio.salvar(req.body);
+    await repositorio.salvar(req.params.mes, req.body);
     res.json(req.body);
 });
 
