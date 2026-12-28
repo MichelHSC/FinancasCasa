@@ -11,6 +11,9 @@ const ABAS = {
 let abaAtual = "despesa";
 let contaEmEdicao = null;
 
+const selectorMes = document.querySelector("#mes");
+const selectorAno = document.querySelector("#ano");
+let mescarregado = null;
 const lista = document.querySelector("#lista-contas");
 const formulario = document.querySelector("#form-conta");
 const botaoForm = document.querySelector("#botao-form");
@@ -146,12 +149,29 @@ function atualizarTela() {
   desenharResumo();
 }
 
+function mesEscolido() {
+  return `${selectorAno.value}-$[selectorMes.value}`;
+}
+
 // Busca as contas no servidor
+function mesEscolhido() {
+  return `${seletorAno.value}-${seletorMes.value}`;
+}
+
 async function carregar() {
+  const mes = mesEscolhido();
+  mesCarregado = null;
+  contas = [];
+  limparFormulario();
+  atualizarTela();
+
   try {
-    const resposta = await fetch("/api/contas");
+    const resposta = await fetch(`/api/contas/${mes}`);
     if (!resposta.ok) throw new Error(resposta.status);
-    contas = await resposta.json();
+    const dados = await resposta.json();
+    if (mes !== mesEscolhido()) return; // você já trocou de mês
+    contas = dados;
+    mesCarregado = mes;
     atualizarTela();
   } catch (erro) {
     console.error(erro);
@@ -159,10 +179,15 @@ async function carregar() {
   }
 }
 
-// Envia as contas para o servidor
 async function salvar() {
+  // não deixa gravar antes de o mês terminar de carregar
+  if (mesCarregado !== mesEscolhido()) {
+    alert("O mês não foi carregado. Atualize a página.");
+    return;
+  }
+
   try {
-    const resposta = await fetch("/api/contas", {
+    const resposta = await fetch(`/api/contas/${mesCarregado}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(contas),
@@ -213,6 +238,9 @@ formulario.addEventListener("submit", function (evento) {
   salvar();
   atualizarTela();
 });
+
+selectorMes.addEventListener("change", carregar);
+selectorAno.addEventListener("change", carregar);
 
 trocarAba("despesa");
 carregar();

@@ -159,6 +159,26 @@ nav button.ativa {
   color: #0b1324;
 }
 
+.perido{
+  display: flex;
+  gap: 8px;
+}
+
+select{
+  padding: 8px 12px;
+  border: 1px solid #24304f;
+  border-radius: 8px;
+  background-color: #0b1324;
+  color: var(--destaque);
+  font-size: 18px;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+
+
+
+
 /* Celular: telas com até 700px */
 @media (max-width: 700px) {
   body {
