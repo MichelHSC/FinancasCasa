@@ -1,26 +1,21 @@
 const express = require("express");
+const repositorio = require("../services/respositorio");
 
 const router = express.Router();
 
-//por enquanto os dados ficam na memoria
-
-let contas = [
-  { tipo: "despesa", nome: "Aluguel", dia: 5, valor: 1200 },
-  { tipo: "renda", nome: "Salário", valor: 5000 },
-];
-
-//listar
-router.get("/", (req, res) => {
-    res.json(contas);
+// Listar
+router.get("/", async (req, res) => {
+    res.json(await repositorio.ler());
 });
 
-//salvar a lista inteira
-router.put("/", (req, res) => {
+// Salvar a lista inteira
+router.put("/", async (req, res) => {
     if (!Array.isArray(req.body)) {
-        return res.status(400).json({ error: "Envie uma lista de contas." });
+        return res.status(400).json({ erro: "Envie uma lista de contas" });
     }
-    contas = req.body;
-    res.json({ contas });
+
+    await repositorio.salvar(req.body);
+    res.json(req.body);
 });
 
 module.exports = router;
