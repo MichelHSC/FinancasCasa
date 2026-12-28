@@ -1,13 +1,4 @@
-// Itens de exemplo
-const contas = [
-    { tipo: "despesa", nome: "Aluguel", dia: 5, valor: 1500 },
-    { tipo: "despesa", nome: "Mercado", dia: 10, valor: 900 },
-    { tipo: "despesa", nome: "Energia", dia: 15, valor: 250 },
-    { tipo: "renda", nome: "Salário", valor: 5000 },
-    { tipo: "nubank", nome: "Tênis", valor: 100, parcelas: 3 },
-    { tipo: "inter", nome: "Curso", valor: 80, parcelas: 6 },
-    { tipo: "invest", nome: "Reserva", dia: 5, valor: 300 },
-];
+let contas = [];
 
 const ABAS = {
     despesa: { titulo: "Contas", info: "Vencimento" },
@@ -72,6 +63,7 @@ function criarCaixa(conta) {
     caixa.checked = conta.pago === true;
     caixa.addEventListener("change", () => {
         conta.pago = caixa.checked;
+        salvar();
         atualizarTela();
     });
     return caixa;
@@ -98,10 +90,10 @@ function excluirConta(conta) {
 
     contas.splice(contas.indexOf(conta), 1);
     if (conta === contaEmEdicao) limparFormulario();
+    salvar();
     atualizarTela();
 }
 
-// Esconde e desativa um campo que a aba não usa
 function mostrarCampo(campo, mostrar) {
     campo.hidden = !mostrar;
     campo.disabled = !mostrar;
@@ -153,6 +145,34 @@ function atualizarTela() {
     desenharResumo();
 }
 
+// Busca as contas no servidor
+async function carregar() {
+    try {
+        const resposta = await fetch("/api/contas");
+        if (!resposta.ok) throw new Error(resposta.status);
+        contas = await resposta.json();
+        atualizarTela();
+    } catch (erro) {
+        console.error(erro);
+        alert("Não consegui carregar as contas. O servidor está ligado?");
+    }
+}
+
+// Envia as contas para o servidor
+async function salvar() {
+    try {
+        const resposta = await fetch("/api/contas", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(contas),
+        });
+        if (!resposta.ok) throw new Error(resposta.status);
+    } catch (erro) {
+        console.error(erro);
+        alert("Não consegui salvar. Verifique o servidor.");
+    }
+}
+
 function trocarAba(aba) {
     abaAtual = aba;
     document.body.dataset.aba = aba;
@@ -189,7 +209,9 @@ formulario.addEventListener("submit", function (evento) {
     }
 
     limparFormulario();
+    salvar();
     atualizarTela();
 });
 
 trocarAba("despesa");
+carregar();
