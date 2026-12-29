@@ -184,7 +184,39 @@ td small{
 td small.mais { color: #f87171; opacity: 1; }
 td small.menos { color: #4ade80; opacity: 1; }
 
+/* Transições */
+nav button,
+section h2,
+.acao {
+    transition: all 0.3s ease;
+}
 
+nav button:hover {
+    transform: translateX(4px);
+}
+
+.animar {
+    animation: surgir 0.35s ease;
+}
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Respeita quem desligou animações no computador */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
 
 
 /* Celular: telas com até 700px */
