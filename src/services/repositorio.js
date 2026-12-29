@@ -1,7 +1,8 @@
 const fs = require("fs/promises");
 const path = require("path");
 
-const ARQUIVO = path.join(__dirname, "../../data/contas.json");
+const ARQUIVO =
+    process.env.ARQUIVO_DADOS ?? path.join(__dirname, "../../data/contas.json");
 
 async function lerTudo() {
     try {
