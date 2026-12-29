@@ -48,7 +48,7 @@ function mostrarTexto(seletor, texto) {
 
 function textoInfo(conta) {
     if (temDia(conta.tipo)) return `Dia ${conta.dia}`;
-    if (temParcelas(conta.tipo)) return conta.parcelas ? `${conta.parcelas}x` : "À vista";
+    if (temParcelas(conta.tipo)) return conta.parcelas ? `${conta.parcelas}x` : "Fixa";
     return "-";
 }
 
@@ -252,12 +252,21 @@ async function fecharMes() {
 
     if (!confirm("Fechar o mês e criar o próximo?")) return;
 
-    const novas = contas.map((conta) => ({
-        ...conta,
-        valor: conta.tipo === "renda" ? conta.valor : null,
-        anterior: conta.valor ?? conta.anterior,
-        pago: false,
-    }));
+   const novas = contas
+    // remove a compra que já pagou a última parcela
+    .filter((conta) => !(temParcelas(conta.tipo) && conta.parcelas === 1))
+    .map((conta) => {
+        const parcelado = temParcelas(conta.tipo) && conta.parcelas > 1;
+        const mantemValor = conta.tipo === "renda" || parcelado;
+
+        return {
+            ...conta,
+            valor: mantemValor ? conta.valor : null,
+            anterior: conta.valor ?? conta.anterior,
+            parcelas: parcelado ? conta.parcelas - 1 : conta.parcelas,
+            pago: false,
+        };
+    });
 
     try {
         const atual = await fetch(`/api/contas/${destino}`);
